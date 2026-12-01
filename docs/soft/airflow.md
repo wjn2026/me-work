@@ -1,8 +1,0 @@
----
-title: Airflow
----
-
-
-```
-airflow standalone
-```
