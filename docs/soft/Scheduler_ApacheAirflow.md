@@ -1,12 +1,6 @@
 ---
-title: 工作流调度
+title: Scheduler Airflow
 ---
-
-
-## Prefect
-
-https://www.prefect.io/docs/v3/get-started/install
-
 ## Airflow
 
 ### 安装

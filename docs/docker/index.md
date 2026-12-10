@@ -1,6 +1,7 @@
 ---
-title: Install
+title: Docker
 ---
+
 
 ## docker 安装
 
@@ -108,3 +109,62 @@ title: Install
     chmod +x $DOCKER_CONFIG/cli-plugins/docker-compose
     ```
 
+
+
+-e TZ=Asia/Shanghai
+
+
+打包容器
+
+docker save openjdk:8u342-slim -o openjdk-8u342-slim.tar
+
+调试镜像
+
+docker run --rm -it 镜像名 /bin/bash
+
+docker run --rm -it --entrypoint /bin/bash 镜像名
+
+## 执行shell
+
+```
+docker exec 容器名 sh -c 'echo "2026-04-08" > /etc/nginx/license.valid'
+```
+
+```
+docker exec  容器名 sh -c 'rm -rf /etc/nginx/license.valid'
+```
+
+## 网络
+
+=== "docker run"
+
+    ```
+    docker run --add-host=<域名>:<IP地址>  镜像名
+    ```
+
+=== "docker compose"
+
+    ```
+    version: '3.8'
+    services:
+    app:
+        image: your-image
+        extra_hosts:
+        - "db.local:192.168.1.100"
+        - "host.docker.internal:host-gateway"
+    ```
+
+## 所有用户使用
+
+groupadd docker
+usermod -aG docker shingi
+newgrp docker
+
+
+## 阿里云acr
+
+```
+docker login --username=wjn_0918 registry.cn-hangzhou.aliyuncs.com
+
+docker pull registry.cn-hangzhou.aliyuncs.com/wjn0918/ai:[镜像版本号]
+```

@@ -210,11 +210,6 @@ vi /etc/docker/daemon.json
 
 
 
-## 所有用户使用
-
-groupadd docker
-usermod -aG docker shingi
-newgrp docker
 
 
 ## 常见问题

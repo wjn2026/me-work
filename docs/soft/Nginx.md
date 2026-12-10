@@ -159,8 +159,17 @@ crontab -e
 docker exec 容器名 sh -c 'echo "2026-04-08" > /etc/nginx/license.valid'
 ```
 
+## 证书查看
 
+```
 
+# 1. 查找 Nginx 配置中的证书路径
+nginx -T | grep ssl_certificate
+```
+```
+# 2. 查看证书有效期（替换为实际找到的 .pem 或 .crt 路径）
+openssl x509 -in /etc/nginx/ssl/server.pem -noout -dates
+```
 ## 案例
 
 ### basic认证

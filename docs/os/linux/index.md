@@ -2,6 +2,14 @@
 title: Linux
 ---
 
+## rsync 传输排除指定文件
+
+rsync 可以通过 --exclude-from 参数直接读取项目中的 .gitignore 文件作为排除清单。
+
+```
+rsync -avz --exclude-from='.gitignore' /本地项目路径/ user@remote_ip:/远程目标路径/
+```
+
 ## 设置hostname
 
 ```
@@ -24,7 +32,7 @@ systemctl is-enabled xxx.service
 === "Debian / Ubuntu"
 
     ```shell
-    adduser wjn
+    sudo useradd -m wjn
     usermod -aG sudo wjn
     ```
 

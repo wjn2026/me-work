@@ -31,26 +31,55 @@ OLLAMA_KEEP_ALIVE=-1
 ollama run qwen3.5:4b --think=false
 ```
 
+=== "CPU"
 
-```bash
-sudo tee /etc/systemd/system/ollama.service >/dev/null <<'EOF'
-[Unit]
-Description=Ollama Service
-After=network-online.target
+    ```bash
+    sudo tee /etc/systemd/system/ollama.service >/dev/null <<'EOF'
+    [Unit]
+    Description=Ollama Service
+    After=network-online.target
 
-[Service]
-ExecStart=/usr/local/bin/ollama serve
-User=root
-Group=root
-Restart=always
-RestartSec=3
-Environment="OLLAMA_KEEP_ALIVE=-1"
-Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    [Service]
+    ExecStart=/usr/local/bin/ollama serve
+    User=root
+    Group=root
+    Restart=always
+    RestartSec=3
+    Environment="OLLAMA_KEEP_ALIVE=-1"
+    Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
-[Install]
-WantedBy=multi-user.target
-EOF
-```
+    [Install]
+    WantedBy=multi-user.target
+    EOF
+    ```
+
+=== "GPU"
+
+
+    ```bash
+    sudo tee /etc/systemd/system/ollama.service >/dev/null <<'EOF'
+    [Unit]
+    Description=Ollama Service
+    After=network-online.target
+
+    [Service]
+    ExecStart=/usr/local/bin/ollama serve
+    User=root
+    Group=root
+    Restart=always
+    RestartSec=3
+    Environment="OLLAMA_KEEP_ALIVE=-1"
+    Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    Environment="OLLAMA_IGPU_ENABLE=1"
+    # 允许局域网访问（方便后续 Python 脚本调用）
+    Environment="OLLAMA_HOST=0.0.0.0:11434"
+    # 允许跨域请求
+    Environment="OLLAMA_ORIGINS=*"
+
+    [Install]
+    WantedBy=multi-user.target
+    EOF
+    ```
 
 ```bash
 sudo systemctl daemon-reload
@@ -61,3 +90,5 @@ sudo systemctl start ollama
 ```bash 
 curl -s http://127.0.0.1:11434/api/version
 ```
+
+ollama list

@@ -2,6 +2,11 @@
 title: Git
 ---
 
+## 分支合并
+
+git merge 分支名
+
+
 ## 创建新分支
 
 基于master分支创建并切换
