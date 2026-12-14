@@ -2,6 +2,22 @@
 title: Git
 ---
 
+## 只合并某个分支上的特定提交（跳过不需要的提交）
+
+
+* 找到最后一次提交的哈希值
+
+```
+git log xiaohai --oneline
+```
+* 切换到目标分支 xiaozhou
+```
+git checkout xiaozhou
+```
+* 执行 cherry-pick 命令
+```
+git cherry-pick a510cfc
+```
 ## 分支合并
 
 git merge 分支名
