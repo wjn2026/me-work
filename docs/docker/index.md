@@ -133,6 +133,12 @@ docker exec 容器名 sh -c 'echo "2026-04-08" > /etc/nginx/license.valid'
 ```
 docker exec  容器名 sh -c 'rm -rf /etc/nginx/license.valid'
 ```
+## 清理
+
+```
+docker system prune -a -f
+```
+
 
 ## 网络
 
